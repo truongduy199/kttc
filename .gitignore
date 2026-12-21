@@ -1,0 +1,14 @@
+# Tài liệu gốc & script xử lý nội bộ (không cần đẩy lên GitHub Pages public)
+*.docx
+*.pdf
+~$*
+extract_data.py
+data.json
+
+# Python / OS / Editor cache
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/

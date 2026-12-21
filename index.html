@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F0E6FA" />
+  <title>Solsolsol • Ôn tập Kinh tế chính trị Mác – Lênin</title>
+
+  <!-- Google Fonts: Nunito (500, 600, 700, 800 - full Vietnamese support) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- MÀN HÌNH 1: TRANG CHỦ -->
+    <section id="screen-home" class="screen" aria-labelledby="home-heading">
+      <header class="home-hero card">
+        <span class="hero-badge">KTCT Mác – Lênin</span>
+        <h1 id="home-heading" class="home-title">Solsolsol muốn ôn tập nội dung:</h1>
+      </header>
+
+      <div id="section-list" class="accordion-list" role="list">
+        <!-- Rendered dynamically from data.js -->
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 2A & 2B: XEM TRƯỚC / LÀM BÀI ĐỤC LỖ -->
+    <section id="screen-study" class="screen is-hidden" aria-live="polite">
+      <header class="study-topbar">
+        <div class="study-topbar-inner">
+          <button
+            type="button"
+            id="btn-back"
+            class="button btn-back"
+            aria-label="Quay lại danh sách nội dung"
+          >
+            ← Quay lại
+          </button>
+          <div class="topbar-meta">
+            <h2 id="study-short-title" class="study-short-title">Nội dung 1</h2>
+            <span id="study-mode-pill" class="mode-pill">Xem trước</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="study-main">
+        <article class="study-topic-card card">
+          <h3 id="study-full-title" class="study-full-title"></h3>
+        </article>
+
+        <article id="study-content" class="study-paper card">
+          <!-- Rendered dynamically from data.js -->
+        </article>
+
+        <footer id="study-footer" class="study-footer">
+          <!-- Action buttons rendered based on mode (preview / quiz / submitted) -->
+        </footer>
+      </main>
+    </section>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

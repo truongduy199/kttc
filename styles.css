@@ -1,0 +1,651 @@
+:root {
+  --clay-peach: #FDBCB4;
+  --clay-blue: #ADD8E6;
+  --clay-mint: #98FF98;
+  --clay-lavender: #E6E6FA;
+  --clay-pink: #FFD1DC;
+  --clay-sage: #B5EAD7;
+  --clay-pink-deep: #EC4899;
+  --clay-bg: #F0E6FA;
+  --clay-text: #374151;
+  --clay-text-strong: #1F2937;
+  --clay-red: #DC2626;
+  --clay-paper: #FDFBFF;
+  --clay-shadow: inset -4px -4px 8px rgba(0, 0, 0, 0.09), 8px 8px 16px rgba(88, 62, 122, 0.14);
+  --clay-shadow-sm: inset -3px -3px 6px rgba(0, 0, 0, 0.08), 5px 5px 12px rgba(88, 62, 122, 0.13);
+  --clay-shadow-pressed: inset 4px 4px 8px rgba(0, 0, 0, 0.12), 2px 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  background: var(--clay-bg);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(255, 209, 220, 0.55) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(173, 216, 230, 0.48) 0%, transparent 45%),
+    radial-gradient(circle at 50% 92%, rgba(181, 234, 215, 0.45) 0%, transparent 48%);
+  background-attachment: fixed;
+  color: var(--clay-text);
+  font-family: "Nunito", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  color: var(--clay-text-strong);
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* App Shell — centered mobile-first column optimized for 390px iPhone 13 & desktop preview */
+.app-shell {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding: calc(0.85rem + env(safe-area-inset-top, 0px)) 0.85rem calc(2rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Base Claymorphism Card & Button */
+.card {
+  padding: 1.15rem;
+  border: 4px solid rgba(255, 255, 255, 0.62);
+  border-radius: 1.5rem;
+  background: var(--clay-lavender);
+  box-shadow: var(--clay-shadow);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.8rem 1.15rem;
+  border: 4px solid rgba(255, 255, 255, 0.6);
+  border-radius: 1.1rem;
+  background: var(--clay-peach);
+  color: var(--clay-text-strong);
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: var(--clay-shadow-sm);
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out, filter 160ms ease-out;
+}
+
+.button:hover {
+  transform: scale(1.02);
+}
+
+.button:active {
+  transform: scale(0.97);
+  box-shadow: var(--clay-shadow-pressed);
+}
+
+.button:focus-visible {
+  outline: 3px solid #6D28D9;
+  outline-offset: 3px;
+}
+
+.btn-preview {
+  background: var(--clay-sage);
+}
+
+.btn-start {
+  background: var(--clay-peach);
+}
+
+.btn-secondary {
+  background: var(--clay-blue);
+}
+
+/* ==========================================================================
+   MÀN HÌNH 1: TRANG CHỦ (HOME)
+   ========================================================================== */
+.home-hero {
+  background: linear-gradient(145deg, #F6EEFF 0%, #FFE4EC 100%);
+  text-align: center;
+  padding: 1.2rem 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 0.28rem 0.8rem;
+  margin-bottom: 0.55rem;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.72);
+  color: #6D28D9;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.home-title {
+  font-size: 1.32rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--clay-text-strong);
+}
+
+.accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.78rem;
+}
+
+.accordion-item {
+  border: 4px solid rgba(255, 255, 255, 0.65);
+  border-radius: 1.35rem;
+  background: var(--item-bg, var(--clay-lavender));
+  box-shadow: var(--clay-shadow-sm);
+  overflow: hidden;
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+/* Gentle Claymorphism pastel variation across items */
+.accordion-item[data-tone="0"] { --item-bg: #ECE7FF; }
+.accordion-item[data-tone="1"] { --item-bg: #FFE3EA; }
+.accordion-item[data-tone="2"] { --item-bg: #DFF2FA; }
+.accordion-item[data-tone="3"] { --item-bg: #E0F7EE; }
+.accordion-item[data-tone="4"] { --item-bg: #FFE7DF; }
+
+.accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.95rem 1.05rem;
+  border: 0;
+  background: transparent;
+  color: var(--clay-text-strong);
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.accordion-trigger:focus-visible {
+  outline: 3px solid #6D28D9;
+  outline-offset: -3px;
+  border-radius: 1.1rem;
+}
+
+.accordion-trigger-left {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.accordion-num-chip {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.75rem;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: inset -2px -2px 4px rgba(0, 0, 0, 0.06), 2px 2px 5px rgba(0, 0, 0, 0.07);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #5B21B6;
+}
+
+.accordion-chevron {
+  flex-shrink: 0;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: var(--clay-text-strong);
+  transition: transform 240ms ease-out, background-color 200ms ease-out;
+}
+
+.accordion-item.is-open .accordion-chevron {
+  transform: rotate(180deg);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Smooth CSS Grid height transition for Accordion */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms ease-out;
+}
+
+.accordion-item.is-open .accordion-panel {
+  grid-template-rows: 1fr;
+}
+
+.accordion-panel-inner {
+  overflow: hidden;
+}
+
+.accordion-body {
+  padding: 0.1rem 1rem 1rem;
+}
+
+.accordion-full-title {
+  padding: 0.8rem 0.9rem;
+  margin-bottom: 0.8rem;
+  border-radius: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--clay-text-strong);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.accordion-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.accordion-actions .button {
+  width: 100%;
+  padding: 0.75rem 0.55rem;
+  font-size: 0.9rem;
+  border-width: 3px;
+}
+
+/* ==========================================================================
+   MÀN HÌNH 2A & 2B: HEADER CỐ ĐỊNH + NỘI DUNG BÀI HỌC
+   ========================================================================== */
+.study-topbar {
+  position: sticky;
+  top: calc(0.45rem + env(safe-area-inset-top, 0px));
+  z-index: 30;
+  margin-bottom: 0.85rem;
+}
+
+.study-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem 0.7rem;
+  border: 4px solid rgba(255, 255, 255, 0.72);
+  border-radius: 1.25rem;
+  background: rgba(236, 231, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--clay-shadow-sm);
+}
+
+.btn-back {
+  padding: 0.52rem 0.85rem;
+  border-width: 3px;
+  border-radius: 0.9rem;
+  background: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.study-short-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.mode-pill {
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.mode-pill.is-preview {
+  background: var(--clay-sage);
+  color: var(--clay-text-strong);
+}
+
+.mode-pill.is-quiz {
+  background: var(--clay-peach);
+  color: var(--clay-text-strong);
+}
+
+.mode-pill.is-submitted {
+  background: var(--clay-pink);
+  color: var(--clay-text-strong);
+}
+
+.study-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.study-topic-card {
+  background: linear-gradient(145deg, #FFE8EE 0%, #ECE7FF 100%);
+  padding: 1rem 1.05rem;
+}
+
+.study-full-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.55;
+  color: var(--clay-text-strong);
+  overflow-wrap: break-word;
+}
+
+/* Main Reading Paper Card — high readability & WCAG AA contrast */
+.study-paper {
+  background: var(--clay-paper);
+  padding: 1.05rem 0.95rem;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.78;
+  color: var(--clay-text);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Outline Structural Headings (never blanked) */
+.block-heading-major {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 1.15rem;
+  margin-bottom: 0.55rem;
+  padding: 0.55rem 0.78rem;
+  border-radius: 0.95rem;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  background: var(--clay-lavender);
+  box-shadow: inset -2px -2px 5px rgba(0, 0, 0, 0.05), 3px 3px 8px rgba(88, 62, 122, 0.09);
+  color: var(--clay-text-strong);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.block-heading-major:first-child {
+  margin-top: 0;
+}
+
+.heading-bullet-dot {
+  color: #6D28D9;
+  flex-shrink: 0;
+}
+
+.block-heading-sub {
+  margin-top: 0.85rem;
+  margin-bottom: 0.4rem;
+  padding-left: 0.55rem;
+  border-left: 4px solid #F472B6;
+  color: var(--clay-text-strong);
+  font-size: 0.98rem;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+/* Body Paragraphs (-, +, =>) */
+.block-p {
+  margin-bottom: 0.62rem;
+  line-height: 1.82;
+}
+
+.block-p:last-child {
+  margin-bottom: 0;
+}
+
+.block-p.level-dash {
+  padding-left: 0.1rem;
+}
+
+.block-p.level-plus {
+  padding-left: 0.85rem;
+}
+
+.block-p.level-arrow {
+  padding: 0.45rem 0.7rem;
+  margin-top: 0.35rem;
+  border-radius: 0.85rem;
+  background: #F6F2FF;
+  border: 2px solid rgba(109, 40, 217, 0.12);
+}
+
+.block-p.level-arrow_indented {
+  margin-left: 0.65rem;
+  padding: 0.45rem 0.7rem;
+  margin-top: 0.35rem;
+  border-radius: 0.85rem;
+  background: #F6F2FF;
+  border: 2px solid rgba(109, 40, 217, 0.12);
+}
+
+/* Mode 2A: Highlighted Red Keywords */
+.kw-red {
+  color: var(--clay-red);
+  font-weight: 700;
+}
+
+/* Mode 2B: Inline Fill-in-the-blank Input */
+.blank-wrap {
+  display: inline;
+}
+
+.blank-input {
+  display: inline-block;
+  vertical-align: baseline;
+  /* Smart width scaled to answer character count with iPhone 13 overflow safety */
+  width: calc(var(--len, 6) * 0.88ch + 1.5rem);
+  min-width: 4.5rem;
+  max-width: 100%;
+  margin: 0.16rem 0.12rem;
+  padding: 0.14rem 0.52rem;
+  border: 2.5px solid #C4B5FD;
+  border-radius: 0.68rem;
+  background: #F8F5FF;
+  box-shadow: inset 2px 2px 5px rgba(88, 62, 122, 0.1), 0 2px 4px rgba(88, 62, 122, 0.06);
+  color: var(--clay-text-strong);
+  font-family: inherit;
+  /* 16px prevents iOS Safari automatic zoom when tapping an input on iPhone 13 */
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  transition: border-color 160ms ease-out, background-color 160ms ease-out, box-shadow 160ms ease-out;
+}
+
+.blank-input::placeholder {
+  color: #A78BFA;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.blank-input:focus {
+  outline: none;
+  border-color: #7C3AED;
+  background: #FFFFFF;
+  box-shadow: inset 2px 2px 4px rgba(109, 40, 217, 0.08), 0 0 0 3px rgba(124, 58, 237, 0.22);
+}
+
+.blank-input:focus-visible {
+  outline: 3px solid #6D28D9;
+  outline-offset: 1px;
+}
+
+.blank-input.is-submitted {
+  background: #F3F0FA;
+  border-color: #D8CEE8;
+  color: var(--clay-text-strong);
+  cursor: default;
+}
+
+/* Revealed exact answer after submission: (đáp án chính xác) */
+.blank-answer {
+  color: var(--clay-red);
+  font-weight: 700;
+  margin-left: 0.18rem;
+  margin-right: 0.12rem;
+}
+
+/* ==========================================================================
+   COMPARISON TABLE (NỘI DUNG 6) — Gọn gàng trên màn hình 390px, không vỡ khung
+   ========================================================================== */
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  margin: 0.75rem 0 0.9rem;
+  border-radius: 1.15rem;
+  border: 3px solid #DDD6FE;
+  background: #FFFFFF;
+  box-shadow: inset -2px -2px 5px rgba(0, 0, 0, 0.04), 4px 4px 10px rgba(88, 62, 122, 0.09);
+  overflow: hidden;
+}
+
+.compare-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 0.55rem 0.45rem;
+  border-bottom: 1.5px solid #EDE9FE;
+  border-right: 1.5px solid #EDE9FE;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.compare-table th:last-child,
+.compare-table td:last-child {
+  border-right: 0;
+}
+
+.compare-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Column widths carefully tuned for 390px iPhone 13 screen */
+.compare-table col.col-criterion {
+  width: 23%;
+}
+
+.compare-table col.col-compare {
+  width: 38.5%;
+}
+
+.compare-table thead th {
+  background: var(--clay-lavender);
+  color: var(--clay-text-strong);
+  font-weight: 800;
+  text-align: center;
+  padding: 0.62rem 0.4rem;
+}
+
+.compare-table tbody td.cell-criterion {
+  background: #F8F6FF;
+  color: var(--clay-text-strong);
+  font-weight: 800;
+}
+
+/* Ensure inputs inside narrow 390px table cells fit cleanly without overflow */
+.compare-table .blank-input {
+  min-width: 3rem;
+  max-width: 100%;
+  padding: 0.12rem 0.38rem;
+  margin: 0.12rem 0.05rem;
+  font-size: 16px;
+}
+
+/* ==========================================================================
+   FOOTER ACTIONS (CUỐI TRANG)
+   ========================================================================== */
+.study-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 0.25rem;
+  padding-bottom: 0.5rem;
+}
+
+.study-footer .button {
+  width: 100%;
+  padding: 0.95rem 1.2rem;
+  font-size: 1.02rem;
+}
+
+.footer-dual-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.footer-dual-actions .button {
+  padding: 0.88rem 0.65rem;
+  font-size: 0.94rem;
+}
+
+/* Smallest narrow phones safety (<360px) */
+@media (max-width: 359px) {
+  .accordion-actions,
+  .footer-dual-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .accordion-item,
+  .accordion-chevron,
+  .accordion-panel,
+  .blank-input {
+    transition: none !important;
+  }
+}
